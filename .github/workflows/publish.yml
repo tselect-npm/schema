@@ -62,3 +62,8 @@ jobs:
       dry-run: ${{ inputs.dry-run }}
       dist-tag: ${{ inputs.dist-tag }}
       since-ref: ${{ inputs.since-ref }}
+    secrets:
+      # An admin's fine-grained PAT (this repository, Contents: read and write).
+      # The push to `main` needs it to bypass the rulesets; see the reusable
+      # workflow's `release-token` for why GITHUB_TOKEN cannot.
+      release-token: ${{ secrets.RELEASE_TOKEN }}
